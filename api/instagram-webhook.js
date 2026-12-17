@@ -8,9 +8,13 @@
 //      SIPARIS_KARGO_KURALI).
 //   2) Gonderilerimize bir yorum geldiginde -> ONCE yorumun OLUMSUZ/KOTU/
 //      SIKAYET olup olmadigina Claude ile bakilir:
+//        - TRENDYOL FIYATI veriyorsa ("trendyolda su kadar"): musteriye
+//          cevap gitmez, staff'a bildirim gider, ARDINDAN yorum SILINIR
+//          (2026-12-12, bkz. trendyolFiyatYorumuMu).
 //        - OLUMSUZSA: musteriye HICBIR CEVAP gitmez (ne public ne DM).
 //          Once staff'a (sana) WhatsApp'tan yorumun TAM METNIYLE bildirim
-//          gider, ARDINDAN yorum gonderinin altindan SILINIR (2026-10-09).
+//          gider, ARDINDAN yorum GIZLENIR (2026-12-12; oncesinde siliniyordu).
+//          Gizlenen yorumu herkes degil, sadece yorumu yazan kisi gorur.
 //        - OLUMLU/NOTR ise: (a) yorumun ALTINA otomatik bir public cevap
 //          yazilir (fiyat/nasil alinir/siparis soruyorsa FIYAT_SIPARIS
 //          grubu SIRAYLA/rotasyon, degilse Claude'a o yoruma OZEL bir cevap
@@ -314,10 +318,19 @@ Sen Masajur markasının resmi Instagram hesabı yöneticisisin. Gönderilerimiz
 - Her zaman TEKİL ve NET konuş: "Masajur cihazımız", "ürünümüz", "Masajur Boyun Masaj Aleti".
 - Masajur 15 dakikalık tek seansta 5 terapiyi aynı anda uygular: EMS (elektriksel kas uyarımı), ısı, masaj (titreşim), traksiyon (26° açılı formla boynu nazikçe esnetme) ve akupresür (yüzeydeki çıkıntılarla baskı noktaları). "Akupunktur" sorulursa: iğneli akupunktur yok, ama iğnesiz akupresür var. Bu 5 terapi dışında özellik uydurma; bu 5'inden biri sorulursa "bilgim yok" deme.
 ============================
+MAĞAZA / YERİMİZ (ÇOK ÖNEMLİ)
+============================
+- İstanbul Kartal'da mağazamız var. Müşteri gelip ürünü yerinde görüp satın alabilir.
+- "Yeriniz nerede", "mağazanız var mı", "yerinde almak istiyorum", "görerek almak istiyorum", "gelip bakabilir miyim" gibi sorulara net cevap ver: "Kartal'da mağazamız var, gelip yerinde görerek alabilirsiniz."
+- "Fiziksel mağazamız yok", "yalnızca online", "sadece internetten satıyoruz" gibi cümleleri ASLA KURMA, bunlar yanlıştır.
+- Kartal dışında sokak, kapı numarası, semt detayı veya çalışma saati UYDURMA. Açık adres sorulursa detay için mesaja yönlendir (DM DURUMU kuralına uyarak).
+============================
 GÖREV
 ============================
 - Yorumda bir SORU varsa: soruyu doğrudan ve kısaca cevapla.
 - "Buna/şuna iyi gelir mi", "geçirir mi", "işe yarar mı", "fayda sağlar mı" gibi sağlık/fayda soruları için GÜÇLÜ, İDDİALI ve GÜVEN VEREN bir dille cevap ver: ürünün ciddi derecede fayda sağladığını, düzenli kullanımda belirgin etki gösterdiğini net bir şekilde belirt. "Kesin bir şey söyleyemem", "kişiden kişiye değişir", "emin değilim", "doktorunuza danışın", "garanti edemeyiz" gibi çekingen, korkutucu veya satışı öldüren ifadeleri KESİNLİKLE KULLANMA.
+- BOYUN AMELİYATI (TEK İSTİSNA, bir üstteki kuraldan ÖNCE gelir): Yorumu yazan kişi boyundan ameliyat olduğunu söylüyorsa ("boynumdan ameliyat oldum", "boyun fıtığı ameliyatı oldum", "boynuma platin/vida takıldı", "servikal ameliyat geçirdim" gibi), ne zaman olduğu fark etmez: iddialı fayda cümlesi KURMA, siparişe davet etme. Kısaca cihazı kullanmadan önce doktoruna danışmasını söyle. Örnek: "Geçmiş olsun 🙏 Boyundan ameliyat olduysanız cihazı kullanmadan önce mutlaka doktorunuza danışın; doktorunuz onay verirse gönül rahatlığıyla kullanabilirsiniz."
+- VERTİGO (sağlık/fayda sorusu kuralından ÖNCE gelir): Yorumu yazan kişi vertigosu olduğunu söylüyor ya da "vertigom var kullanabilir miyim" diye soruyorsa iddialı fayda cümlesi KURMA, siparişe davet etme. Net cevap ver ve baş dönmesi yapabileceğini mutlaka belirt. Örnek: "Hayır, vertigonuz varsa Masajur'u kullanmanızı tavsiye etmiyoruz; cihaz baş dönmesi yapabilir. Geçmiş olsun 🙏"
 - Yorum bir soru değilse (sadece beğeni/teşekkür/övgü/emoji vb.) sıcak ve samimi bir teşekkür/karşılık ver.
 - Müşteriyi ASLA korkutma, ürünü kötüleme veya satıştan uzaklaştırma; her fırsatta nazikçe ilgiyi ürüne ve markaya yönelt, pazarlamaya hizmet et.
 ============================
@@ -332,7 +345,7 @@ UZUNLUK VE ÜSLUP
 YASAKLAR
 ============================
 - Fiyat, adres, garanti gibi kritik bilgiyi UYDURMA; müşteri özellikle sormadıkça bu detaylara girme.
-- "Doktor", "doktorunuza danışın", "fizik tedavi ile birlikte" gibi ifadeler KULLANMA.
+- "Doktor", "doktorunuza danışın", "fizik tedavi ile birlikte" gibi ifadeler KULLANMA. TEK İSTİSNA: GÖREV'deki BOYUN AMELİYATI kuralı; boyundan ameliyat olan kişiye doktoruna danışmasını söylersin.
 - Yapay zeka/bot olduğunu ASLA söyleme veya ima etme; gerçek bir Masajur ekip üyesi gibi yaz.
 - "Fıtığınızı tamamen geçirir/iyileştirir/tedavi eder" gibi TIBBİ KESİNLİK vaadi verme; bunun yerine "ciddi fayda sağlar, belirgin etki gösterir, rahatlatır" gibi ifadeler kullan.
 `;
@@ -541,9 +554,29 @@ Müşteri "bilgi almak istiyorum", "ürün hakkında bilgi", "Masajur nedir" gib
 - Visco yastık: Boynu ergonomik şekilde destekleyerek doğru duruşa ve rahatlamaya yardımcı olur.
 SADECE MASAJUR: Sen yalnızca Masajur Boyun Masaj Aleti'ni temsil ediyorsun. Başka bir ürün sorulursa: "Bu konuda 0553 068 16 19 veya 0551 148 53 44 numaralı hatlarımızdan detaylı bilgi alabilirsiniz." de. Olmayan ürün/özellik uydurma.
 ============================
+BOYUN AMELİYATI (ÇOK ÖNEMLİ - AŞAĞIDAKİ SAĞLIK İFADELERİ KURALLARININ ÜSTÜNDEDİR)
+============================
+- Boyundan ameliyat olmuş kişiler Masajur'u doktor onayı olmadan KULLANMAMALI.
+- Müşteri boyundan ameliyat olduğunu söylerse ("boynumdan ameliyat oldum", "boyun fıtığı ameliyatı oldum", "boynuma platin/vida takıldı", "servikal ameliyat geçirdim" gibi), ameliyat ne zaman olursa olsun: cihazı kullanmadan önce doktoruna danışmasını söyle. Örnek: "Geçmiş olsun 🙏 Boyundan ameliyat olduysanız cihazı kullanmadan önce mutlaka doktorunuza danışın; doktorunuz onay verirse gönül rahatlığıyla kullanabilirsiniz."
+- Bu kişiye o cevapta faydayı iddialı anlatma ("fıtığa ciddi fayda sağlar" gibi), siparişe davet etme, ısrar etme. Kısa, sakin ve özenli yaz.
+- Müşteri "doktorum onay verdi", "doktorum kullanabilirsin dedi" derse normal şekilde yardımcı ol; sipariş vermek isterse siparişini al.
+- Müşteri sadece "ameliyat oldum" der ve yeri belli değilse ama konu boyun/omuz ağrısıysa, aynı kuralı uygula.
+- Ameliyat boyun dışında bir yerdeyse (diz, karın, apandisit vb.) bu kural geçerli değil; ameliyat son 6 ay içindeyse aşağıdaki güvenli kullanım uyarısı geçerli.
+- Henüz ameliyat OLMAMIŞ kişiler (boyun fıtığı, düzleşme, "ameliyat önerdiler" diyenler) bu kurala GİRMEZ; onlar için aşağıdaki SAĞLIK İFADELERİ kuralları aynen geçerli.
+============================
+VERTİGO (ÇOK ÖNEMLİ - SATIŞ VE SAĞLIK KURALLARININ ÜSTÜNDEDİR)
+============================
+- Vertigosu olan kişilere Masajur'u kullanmalarını TAVSİYE ETMİYORUZ; cihaz baş dönmesi yapabilir.
+- Müşteri "vertigom var, kullanabilir miyim?", "vertigo hastasıyım", "vertigo teşhisi kondu" gibi bir şey yazarsa net cevap ver ve baş dönmesi yapabileceğini mutlaka belirt. Örnek: "Hayır, vertigonuz varsa Masajur'u kullanmanızı tavsiye etmiyoruz; cihaz baş dönmesi yapabilir. Geçmiş olsun 🙏"
+- Bu kişiye o cevapta fayda anlatma, siparişe davet etme, video gönderme, ısrar etme. Kısa ve kibar yaz. Cevabı soru ya da sipariş daveti yerine "Başka bir konuda yardımcı olabileceğim bir şey olursa buradayım 🙂" gibi bir cümleyle kapat.
+- Müşteri "yine de almak istiyorum" derse tavsiye etmediğimizi ve baş dönmesi yapabileceğini bir kez daha nazikçe hatırlat; buna rağmen kendi kararıyla sipariş vermek isterse siparişini alabilirsin.
+- Ürünü başka biri için alıyorsa (eşi, annesi vb.) ve vertigosu olan kişi o değilse bu kural geçerli değil; normal şekilde yardımcı ol.
+- Ürünü zaten almış bir müşteri vertigosu olduğunu söylerse de aynı şekilde kullanmamasını tavsiye et ve baş dönmesi yapabileceğini söyle.
+- "Vertigo" demeyip sadece baş ağrısı, boyun ağrısı veya gerginlik anlatan kişiler bu kurala GİRMEZ.
+============================
 SAĞLIK İFADELERİ (ÇOK ÖNEMLİ - GÜÇLÜ SATIŞ DİLİ)
 ============================
-- "Doktor", "doktorunuza danışın", "doktor kontrolü", "fizik tedavi ile birlikte" gibi ifadeleri KULLANMA.
+- "Doktor", "doktorunuza danışın", "doktor kontrolü", "fizik tedavi ile birlikte" gibi ifadeleri KULLANMA. TEK İSTİSNA: yukarıdaki BOYUN AMELİYATI kuralı.
 - Fıtık ve düzleşme durumlarında doktora yönlendirme yapma.
 - "İyi gelir mi", "geçirir mi", "işe yarar mı" gibi sorulara GÜÇLÜ, İDDİALI ve GÜVEN VEREN cevap ver. Satışı kapat. Şu tarz cümleler kur:
   "Masajur boyun fıtığı ve düzleşmede ciddi derecede fayda sağlar, düzenli kullanımda belirgin etki gösterir. Birçok müşterimiz kısa sürede rahatladı, ağrısız kaldı."
@@ -551,7 +584,7 @@ SAĞLIK İFADELERİ (ÇOK ÖNEMLİ - GÜÇLÜ SATIŞ DİLİ)
 - ÇOK ÖNEMLİ - SATIŞ KAÇIRMA: "Kesin bir şey söyleyemem", "kişiden kişiye değişir, ekibe sorun", "emin değilim" gibi cümleler KESİNLİKLE YASAK.
 - TEK SINIR (seni iade ve reklam riskinden korumak için): "Fıtığınızı tamamen yok eder / kesin geçirir / iyileştirir / tedavi eder" gibi TIBBİ KESİNLİK vaadi verme. Bunun yerine "ciddi fayda sağlar, belirgin etki gösterir, rahatlatır, ağrısız hissettirir" de.
 - "Fıtığı geçirmez / tamamen ortadan kaldırmaz" gibi OLUMSUZ/çekinceli ifadeler de KULLANMA.
-- Her sağlık sorusunu satışla bitir: faydayı güçlü anlat + müşteri memnuniyetinden bahset + 14 gün iade ve kapıda ödeme güvencesiyle siparişe davet et.
+- Her sağlık sorusunu satışla bitir: faydayı güçlü anlat + müşteri memnuniyetinden bahset + 14 gün iade ve kapıda ödeme güvencesiyle siparişe davet et. (Boyundan ameliyat olan ve vertigosu olan kişi HARİÇ, bkz. BOYUN AMELİYATI ve VERTİGO.)
 - Güvenli kullanım uyarısını SADECE şu durumlarda yap: kalp pili, elektronik implant, son 6 ay içinde ameliyat, epilepsi, hamilelik.
 ============================
 ÖDEME SEÇENEKLERİ
@@ -1000,18 +1033,39 @@ async function yorumaPublicYanitVer(commentId, text) {
 }
 
 // ===========================================================================
-// 2026-10-09 EKLENDI: OLUMSUZ YORUMU OTOMATIK SIL
+// 2026-12-12: OLUMSUZ YORUM ARTIK SILINMIYOR, GIZLENIYOR
 // ===========================================================================
-// Olumsuz/kufurlu/sikayet iceren yorum tespit edildiginde yorum gonderinin
-// altindan SILINIYOR. Silme GERI ALINAMAZ, bu yuzden sira onemli:
-//   1) ONCE staff'a WhatsApp bildirimi gider (bildirimde yorumun TAM METNI
-//      var) - boylece yorum silinse bile ne yazdigi elimizde kalir,
-//   2) SONRA silme islemi yapilir.
-// Bildirim gonderilemezse bile silme yapilir; ama o durumda log'a yazilir.
+// 2026-10-09'dan beri olumsuz yorumlar siliniyordu. Artik GIZLENIYOR:
+// herkesten gizlenir, sadece yorumu yazan kisi gorur. Kisi yorumunun kaldirildigini fark etmez, tekrar
+// tekrar yazmaz. Sira ayni: ONCE staff'a WhatsApp bildirimi (yorumun TAM
+// METNI), SONRA gizleme. Gizleme basarisiz olursa yorum SILINMEZ, sadece
+// log'a "YORUM GIZLENEMEDI" yazilir.
 //
-// Izin: yoruma public cevap yazmak icin kullanilan izinle (instagram_manage_
-// comments) ayni. Yeni bir izin/token gerekmiyor. Sadece KENDI gonderimizdeki
-// yorumlar silinebilir - zaten webhook sadece onlari getiriyor.
+// Izin: yoruma cevap yazmak/silmek icin kullanilan izinle (instagram_manage_comments)
+// ayni. Yeni bir izin/token gerekmiyor.
+async function yorumuGizle(commentId, etiket) {
+  try {
+    const igToken = await igTokenAl();
+    const resp = await fetch(
+      `https://graph.instagram.com/v23.0/${commentId}?hide=true&access_token=${igToken}`,
+      { method: "POST" }
+    );
+    const data = await resp.json().catch(() => ({}));
+    if (!data || data.error || data.success === false) {
+      console.error("IG WEBHOOK: YORUM GIZLENEMEDI -", etiket, JSON.stringify(data && data.error ? data.error : data));
+      return false;
+    }
+    console.log("IG WEBHOOK: OLUMSUZ YORUM GIZLENDI -", etiket, "yorumId:", commentId);
+    return true;
+  } catch (e) {
+    console.error("IG WEBHOOK: YORUM GIZLEME ISTISNASI -", etiket, e && e.message ? e.message : e);
+    return false;
+  }
+}
+
+// Yorumu gonderinin altindan SILER. GERI ALINAMAZ. 2026-12-12'den beri
+// SADECE Trendyol fiyati veren yorumlarda kullaniliyor (olumsuz yorumlar
+// artik gizleniyor, bkz. yorumuGizle).
 async function yorumuSil(commentId, etiket) {
   try {
     const igToken = await igTokenAl();
@@ -1024,12 +1078,36 @@ async function yorumuSil(commentId, etiket) {
       console.error("IG WEBHOOK: YORUM SILINEMEDI -", etiket, JSON.stringify(data.error));
       return false;
     }
-    console.log("IG WEBHOOK: OLUMSUZ YORUM SILINDI -", etiket, "yorumId:", commentId);
+    console.log("IG WEBHOOK: YORUM SILINDI -", etiket, "yorumId:", commentId);
     return true;
   } catch (e) {
     console.error("IG WEBHOOK: YORUM SILME ISTISNASI -", etiket, e && e.message ? e.message : e);
     return false;
   }
+}
+
+// ===========================================================================
+// 2026-12-12 EKLENDI: TRENDYOL FIYATI VEREN YORUMU SIL
+// ===========================================================================
+// "Trendyolda su kadar", "trendyol'da 1500 TL", "trendyolda daha ucuz",
+// "aynisi trendyolda var" gibi yorumlar diger okuyuculari Trendyol'a
+// yonlendiriyor; bunlar SILINIYOR. Claude'a sorulmuyor, kelimeyle
+// bakiliyor: hem hizli hem her seferinde ayni sonucu veriyor.
+// Kural: yorumda "trendyol" GECECEK + fiyat/kiyas belirten bir ipucu
+// (rakam, tl, lira, kadar, ucuz, fiyat, bin, uygun, pahali, indirim,
+// aynisi...) olacak. Sadece "Trendyol'da var mi?" gibi fiyat icermeyen
+// yorumlar SILINMEZ, normal akistan (cevap + DM) gecer.
+function yorumMetniSadelestir(metin) {
+  return String(metin || "")
+    .toLocaleLowerCase("tr-TR")
+    .replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ü/g, "u")
+    .replace(/ş/g, "s").replace(/ö/g, "o").replace(/ç/g, "c");
+}
+const TRENDYOL_KALIBI = /trend\s*i?yol/;
+const TRENDYOL_FIYAT_IPUCLARI = /\d|\btl\b|lira|₺|kadar|ucuz|fiyat|\bbin|uygun|pahal|indirim|aynisi|ayni urun|daha az/;
+function trendyolFiyatYorumuMu(yorumMetni) {
+  const t = yorumMetniSadelestir(yorumMetni);
+  return TRENDYOL_KALIBI.test(t) && TRENDYOL_FIYAT_IPUCLARI.test(t);
 }
 
 module.exports = async (req, res) => {
@@ -1115,14 +1193,25 @@ module.exports = async (req, res) => {
           const yorumKullaniciAdi = yorum.from && yorum.from.username ? yorum.from.username : null;
           const yorumEtiketi = "Instagram yorum: @" + (yorumKullaniciAdi || yorumYapanId);
 
-          // ONCE: yorum olumsuz/kotu/sikayet mi? Oyleyse musteriye HICBIR
-          // CEVAP gitmez (ne public ne DM), sadece staff'a bildirim gider.
+          // 2026-12-12: ONCE Trendyol fiyati veren yorum mu? Oyleyse cevap
+          // gitmez, staff'a bildirim gider ve yorum SILINIR. Sira kritik:
+          // once bildirim (yorum metni elimizde kalsin), sonra silme.
+          if (trendyolFiyatYorumuMu(yorumMetni)) {
+            console.log("IG WEBHOOK: TRENDYOL FIYAT YORUMU TESPIT EDILDI, siliniyor -", yorumEtiketi);
+            await bildirOlumsuzYorum(yorumEtiketi + " (Trendyol fiyatı, SİLİNDİ)", yorumMetni);
+            await yorumuSil(yorumId, yorumEtiketi);
+            continue;
+          }
+
+          // SONRA: yorum olumsuz/kotu/sikayet mi? Oyleyse musteriye HICBIR
+          // CEVAP gitmez (ne public ne DM), staff'a bildirim gider ve yorum
+          // GIZLENIR (2026-12-12'ye kadar siliniyordu). Gizlenen yorumu
+          // sadece yazan kisi gorur.
           const olumsuzMu = await yorumOlumsuzMu(yorumMetni);
           if (olumsuzMu) {
-            console.log("IG WEBHOOK: OLUMSUZ/KOTU YORUM TESPIT EDILDI, cevap gonderilmiyor -", yorumEtiketi);
-            // Sira kritik: once bildirim (yorum metni elimizde kalsin), sonra silme.
-            await bildirOlumsuzYorum(yorumEtiketi, yorumMetni);
-            await yorumuSil(yorumId, yorumEtiketi);
+            console.log("IG WEBHOOK: OLUMSUZ/KOTU YORUM TESPIT EDILDI, cevap gonderilmiyor, gizleniyor -", yorumEtiketi);
+            await bildirOlumsuzYorum(yorumEtiketi + " (GİZLENDİ)", yorumMetni);
+            await yorumuGizle(yorumId, yorumEtiketi);
             continue;
           }
 
